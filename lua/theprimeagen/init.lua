@@ -1,4 +1,6 @@
+require("theprimeagen.lazy")
 require("theprimeagen.remap")
 require("theprimeagen.set")
-require("theprimeagen.mason")
-require("theprimeagen.lsp")
+--require("theprimeagen.lsp.mason")
+require("theprimeagen.lsp.lsp")
+--require("theprimeagen.lsp")
