@@ -29,67 +29,24 @@ local plugins = {
         dependencies = { {'nvim-lua/plenary.nvim'} }
     },
 
-    -- lua/plugins/rose-pine.lua
-    {
-        "rose-pine/neovim",
-        name = "rose-pine",
-        config = function()
-            vim.cmd("colorscheme rose-pine")
-        end
-    },
-
     "nvim-treesitter/nvim-treesitter", build = ":TSUpdate",
     'nvim-treesitter/playground',
     'theprimeagen/harpoon',
     'mbbill/undotree',
     'tpope/vim-fugitive',
-
-    {
-        'VonHeikemen/lsp-zero.nvim',
-        dependencies = {
-            -- LSP Support
---            {"mason-org/mason.nvim"},
-            {'neovim/nvim-lspconfig'},
-
-            -- Autocompletion
-            {'hrsh7th/nvim-cmp'},
-            {'hrsh7th/cmp-buffer'},
-            {'hrsh7th/cmp-path'},
-            {'saadparwaiz1/cmp_luasnip'},
-            {'hrsh7th/cmp-nvim-lsp'},
-            {'hrsh7th/cmp-nvim-lua'},
-
-            -- Snippets
-            {'L3MON4D3/LuaSnip'},
-            {"rafamadriz/friendly-snippets"},
-        }
-    },
---    {
---        "mason-org/mason.nvim",
---        opts = {
---            ui = {
---                icons = {
---                    package_installed = "✓",
---                    package_pending = "➜",
---                    package_uninstalled = "✗"
---                }
---            }
---        }
---    },
 }
 
 -- Setup lazy.nvim
 require("lazy").setup({
     spec = { 
         plugins,
-        { import = "theprimeagen.lsp.lsp" },
-        { import = "theprimeagen.which-key" },
+--        { import = "config/lsp/lsp" },
+        { import = "plugins" },
     },
     -- Configure any other settings here. See the documentation for more details.
     -- colorscheme that will be used when installing plugins.
-    install = { colorscheme = { "habamax" } },
+--  install = { colorscheme = { "habamax" } },
     -- automatically check for plugin updates
     checker = { enabled = true },
 })
 
--- require("lazy").setup(plugins, {})
